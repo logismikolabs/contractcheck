@@ -1,5 +1,8 @@
 {
-  "name": "contractcheck",
+  "name": "@logismikolabs/contractcheck",
+  "publishConfig": {
+    "access": "public"
+  },
   "version": "0.1.0",
   "description": "API contract checks driven by real browser traffic: record responses, match them against an OpenAPI 3.x spec, flag undocumented endpoints, undeclared status codes and schema drift.",
   "type": "module",

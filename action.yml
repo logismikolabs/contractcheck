@@ -1,0 +1,32 @@
+name: 'contractcheck'
+description: 'OpenAPI contract checks from real browser traffic: undocumented endpoints, undeclared status codes and schema drift'
+author: 'Logismiko Labs'
+branding:
+  icon: 'git-branch'
+  color: 'teal'
+
+inputs:
+  args:
+    description: 'Arguments passed to the contractcheck CLI'
+    required: false
+    default: 'check'
+  version:
+    description: 'Version of @logismikolabs/contractcheck to run'
+    required: false
+    default: 'latest'
+  install-chromium:
+    description: 'Install Chromium first; needed for the record command'
+    required: false
+    default: 'false'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Install Chromium
+      if: inputs.install-chromium == 'true'
+      shell: bash
+      run: npx --yes playwright install --with-deps chromium
+
+    - name: Run contractcheck
+      shell: bash
+      run: npx --yes @logismikolabs/contractcheck@${{ inputs.version }} ${{ inputs.args }}

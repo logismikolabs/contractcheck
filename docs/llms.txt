@@ -9,7 +9,7 @@
 
 ## Install
 
-npm install https://github.com/logismikolabs/contractcheck/releases/download/v0.1.0/contractcheck-0.1.0.tgz
+npm install -D @logismikolabs/contractcheck
 npx playwright install chromium
 
 ## Quick CLI Usage

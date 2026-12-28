@@ -57,7 +57,7 @@
             <a class="btn btn-ghost" href="https://github.com/logismikolabs/contractcheck">View Source</a>
           </div>
           <div class="install-box">
-            <code id="install-cmd">npm install https://github.com/logismikolabs/contractcheck/releases/download/v0.1.0/contractcheck-0.1.0.tgz</code>
+            <code id="install-cmd">npm install -D @logismikolabs/contractcheck</code>
             <button class="copy-btn" type="button" onclick="copyInstall()">Copy</button>
           </div>
         </div>
@@ -155,7 +155,7 @@ node dist/cli.js check --spec openapi.yaml --traffic traffic.json --ignore '^/he
             <span>TypeScript</span>
             <span>API</span>
           </div>
-          <pre><code>import { parseOpenApi, loadTraffic, checkTraffic } from 'contractcheck';
+          <pre><code>import { parseOpenApi, loadTraffic, checkTraffic } from '@logismikolabs/contractcheck';
 
 const spec = parseOpenApi(specText, 'openapi.yaml');
 const entries = await loadTraffic('traffic.json');

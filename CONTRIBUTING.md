@@ -21,5 +21,5 @@ npm test
 - **Spec matching and schema validation:** OpenAPI parsing and path matching live in `src/openapi.ts`; the schema subset validator lives in `src/schema.ts`. Unsupported keywords are ignored deliberately: document the subset in the README when it changes.
 - **Traffic formats and checks:** HAR and native traffic parsing live in `src/traffic.ts`; the violation rules live in `src/check.ts`. Keep violation deduplication intact.
 - **Recorder:** `src/record.ts` drives Chromium; changes there need the Playwright browser installed locally.
-- **Docs site:** update `docs/index.html` when behaviour changes; keep version strings and install commands in sync with `package.json` and the latest GitHub Release.
+- **Docs site:** update `docs/index.html` when behaviour changes; keep version strings and install commands in sync with `package.json` and the published npm release.
 - **Style:** never use em dashes (`U+2014`) in prose, comments, or documentation. Always run `npm run typecheck`, `npm run build`, and `npm test` before opening a PR.

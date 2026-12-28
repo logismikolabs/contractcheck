@@ -38,11 +38,17 @@ Violations are de-duplicated by rule, method, path, status and message so a repe
 
 ## Installation
 
-Install directly from the latest GitHub Release (no npm registry or auth required; Playwright comes from the npm registry):
+Install from npm (Playwright comes from the npm registry), then install Chromium once for `record`:
 
 ```bash
-npm install https://github.com/logismikolabs/contractcheck/releases/download/v0.1.0/contractcheck-0.1.0.tgz
+npm install -D @logismikolabs/contractcheck
 npx playwright install chromium
+```
+
+Or run it without installing it first:
+
+```bash
+npx @logismikolabs/contractcheck --help
 ```
 
 Or run directly from source:
@@ -57,6 +63,16 @@ node dist/cli.js --help
 ```
 
 The package publishes a `contractcheck` bin when installed. `record` uses Playwright's Chromium; `check` needs no browser.
+
+## GitHub Actions
+
+```yaml
+- uses: logismikolabs/contractcheck@v0.1.0
+  with:
+    args: check --spec openapi.yaml --traffic traffic.json --report contractcheck-report.md
+```
+
+`args` is passed straight to the `contractcheck` CLI, and `version` selects the npm release to run (default `latest`). Record traffic outside CI, or set `install-chromium: 'true'` to use `record` in a workflow.
 
 ## Quick start
 
@@ -96,7 +112,7 @@ The command exits `1` when violations exist, `0` when the traffic matches, and `
 ## Library
 
 ```ts
-import { parseOpenApi, loadTraffic, checkTraffic } from 'contractcheck';
+import { parseOpenApi, loadTraffic, checkTraffic } from '@logismikolabs/contractcheck';
 
 const spec = parseOpenApi(await readFile('openapi.yaml', 'utf8'), 'openapi.yaml');
 const entries = await loadTraffic('traffic.json');

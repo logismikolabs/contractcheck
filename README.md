@@ -1,6 +1,28 @@
+<p align="center">
+  <img src="./assets/social-preview.svg" alt="contractcheck by Logismiko Labs: OpenAPI contract checks from real browser traffic" width="100%" />
+</p>
+
 # contractcheck
 
 > API contract checks driven by real browser traffic: record responses, match them against an OpenAPI 3.x spec, flag undocumented endpoints, undeclared status codes and schema drift.
+
+<p align="center">
+  <img src="https://img.shields.io/badge/TypeScript-7.0-3178C6?logo=typescript&logoColor=white" alt="TypeScript 7.0" />
+  <img src="https://img.shields.io/badge/Playwright-1.66-2EAD33?logo=playwright&logoColor=white" alt="Playwright 1.66" />
+  <img src="https://img.shields.io/badge/Rules-3-0D9488" alt="3 violation rules" />
+  <img src="https://img.shields.io/badge/Node.js-%E2%89%A520-339933?logo=node.js&logoColor=white" alt="Node.js >= 20" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-0D9488" alt="License: MIT" /></a>
+  <a href="https://github.com/logismikolabs"><img src="https://img.shields.io/badge/by-Logismiko_Labs-0B1220?logo=github&logoColor=2DD4BF" alt="by Logismiko Labs" /></a>
+  <a href="https://github.com/logismikolabs/contractcheck/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/logismikolabs/contractcheck/ci.yml?branch=main" alt="CI" /></a>
+  <a href="https://github.com/logismikolabs/contractcheck/releases"><img src="https://img.shields.io/github/v/release/logismikolabs/contractcheck" alt="Latest release" /></a>
+</p>
+
+<p align="center">
+  <a href="https://logismikolabs.github.io/contractcheck/"><img src="https://img.shields.io/badge/Documentation-334155?style=for-the-badge" alt="Documentation" /></a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Quick_Start-0F766E?style=for-the-badge" alt="Quick Start" /></a>
+  <a href="#schema-subset"><img src="https://img.shields.io/badge/Schema_Subset-334155?style=for-the-badge" alt="Schema Subset" /></a>
+  <a href="#library"><img src="https://img.shields.io/badge/Library-334155?style=for-the-badge" alt="Library" /></a>
+</p>
 
 `contractcheck` is a TypeScript CLI and library that checks what your API actually returns against what your OpenAPI document says it returns. Record traffic from a real browser session with the `record` command (or export a HAR file from any browser's developer tools), then run `check` against your spec in CI. It validates path templates, declared status codes, and JSON response bodies against the schema subset OpenAPI uses most.
 
@@ -14,17 +36,27 @@
 
 Violations are de-duplicated by rule, method, path, status and message so a repeated request does not flood the report.
 
-## Install and run from source
+## Installation
+
+Install directly from the latest GitHub Release (no npm registry or auth required; Playwright comes from the npm registry):
+
+```bash
+npm install https://github.com/logismikolabs/contractcheck/releases/download/v0.1.0/contractcheck-0.1.0.tgz
+npx playwright install chromium
+```
+
+Or run directly from source:
 
 ```bash
 git clone https://github.com/logismikolabs/contractcheck.git
 cd contractcheck
 npm install
+npx playwright install chromium
 npm run build
 node dist/cli.js --help
 ```
 
-The package publishes a `contractcheck` bin when installed. `record` uses Playwright's Chromium; install the browser once with `npx playwright install chromium`. `check` needs no browser.
+The package publishes a `contractcheck` bin when installed. `record` uses Playwright's Chromium; `check` needs no browser.
 
 ## Quick start
 
@@ -84,6 +116,12 @@ Exports: `parseOpenApi`, `matchOperation`, `pathMatches`, `normalizePath`, `urlP
 - **`record` captures XHR, fetch, and document responses** whose content type includes `json`; it does not record WebSocket frames, server-sent events, or request timing. Authenticated flows that need clicks are limited to what the given URLs render.
 - **No test of whether a spec is good.** It checks traffic against the spec you give it, not the spec against your intent.
 
+## Ecosystem
+
+- [Documentation site](https://logismikolabs.github.io/contractcheck/): features, workflow, and quick start.
+- Writing: [The technical spec](https://logismikolabs.com/writing/technical-spec.html) and [The architecture review checklist](https://logismikolabs.com/writing/architecture-review-checklist.html).
+- [Logismiko Labs](https://github.com/logismikolabs): the other open-source tools and standards from this studio.
+
 ## Development
 
 ```bash
@@ -93,6 +131,21 @@ npm run build
 npm test
 ```
 
+## Changelog
+
+See [CHANGELOG.md](./CHANGELOG.md) for release history.
+
 ## License
 
-[MIT](./LICENSE) Copyright (c) 2026 [logismikolabs](https://github.com/logismikolabs)
+MIT © [logismikolabs](https://github.com/logismikolabs)
+
+---
+
+<p align="center">
+  <a href="https://github.com/logismikolabs">
+    <img src="./assets/logismikolabs.jpg" alt="Logismiko Labs: Measured tools for shipping software." width="560" />
+  </a>
+</p>
+<p align="center">
+  Built and maintained by <a href="https://github.com/logismikolabs"><strong>Logismiko Labs</strong></a> · <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+</p>

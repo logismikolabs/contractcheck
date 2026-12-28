@@ -1,0 +1,18 @@
+# contractcheck
+
+> API contract checks driven by real browser traffic: record responses, match them against an OpenAPI 3.x spec, flag undocumented endpoints, undeclared status codes and schema drift.
+
+- Repository: https://github.com/logismikolabs/contractcheck
+- Documentation: https://logismikolabs.github.io/contractcheck/
+- Releases: https://github.com/logismikolabs/contractcheck/releases
+- Maintainer: Logismiko Labs (https://logismikolabs.github.io/)
+
+## Install
+
+npm install https://github.com/logismikolabs/contractcheck/releases/download/v0.1.0/contractcheck-0.1.0.tgz
+npx playwright install chromium
+
+## Quick CLI Usage
+
+npx contractcheck record https://app.example.com/ --out traffic.json
+npx contractcheck check --spec openapi.yaml --traffic traffic.json --report contractcheck-report.md

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>contractcheck: OpenAPI Contract Checks from Browser Traffic | Logismiko Labs</title>
+  <meta name="description" content="API contract checks driven by real browser traffic: record responses, match them against an OpenAPI 3.x spec, and flag undocumented endpoints, undeclared status codes, and schema drift." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#080d17" />
+  <link rel="canonical" href="https://logismikolabs.github.io/contractcheck/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="contractcheck: Logismiko Labs" />
+  <meta property="og:title" content="contractcheck: OpenAPI Contract Checks from Browser Traffic" />
+  <meta property="og:description" content="Check what your API really returns against your OpenAPI 3.x spec." />
+  <meta property="og:url" content="https://logismikolabs.github.io/contractcheck/" />
+  <meta property="og:image" content="https://logismikolabs.github.io/contractcheck/assets/social-preview.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="contractcheck: OpenAPI Contract Checks from Browser Traffic" />
+  <meta name="twitter:description" content="Check what your API really returns against your OpenAPI 3.x spec." />
+  <meta name="twitter:image" content="https://logismikolabs.github.io/contractcheck/assets/social-preview.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="#">
+        <img src="./favicon.svg" alt="" width="26" height="26" />
+        <span>contractcheck</span>
+        <span class="brand-pill">v0.1.0</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu"><label for="nav-toggle" class="nav-toggle-btn">Menu</label>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#usage">Usage</a>
+        <a href="https://logismikolabs.github.io/">Logismiko Labs</a>
+        <a href="https://github.com/logismikolabs/contractcheck">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Logismiko Labs · Open Source</div>
+          <h1>Check what the API really returns.</h1>
+          <p class="lead">
+            Records or imports real browser traffic and checks it against an OpenAPI 3.x spec,
+            flagging undocumented endpoints, undeclared status codes, and response schema drift.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#usage">Quick Start</a>
+            <a class="btn btn-ghost" href="https://github.com/logismikolabs/contractcheck/releases">Releases</a>
+            <a class="btn btn-ghost" href="https://github.com/logismikolabs/contractcheck">View Source</a>
+          </div>
+          <div class="install-box">
+            <code id="install-cmd">npm install https://github.com/logismikolabs/contractcheck/releases/download/v0.1.0/contractcheck-0.1.0.tgz</code>
+            <button class="copy-btn" type="button" onclick="copyInstall()">Copy</button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img src="../assets/social-preview.svg" alt="contractcheck by Logismiko Labs: OpenAPI contract checks from real browser traffic" />
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>What It Checks</h2>
+          <p>Three violation rules over the traffic your application actually sends and receives.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h3>Undocumented Endpoints</h3>
+            <p>A recorded method and path that matches no operation in the spec is reported.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Undeclared Statuses</h3>
+            <p>Status codes are looked up as exact, then <code>NXX</code> ranges, then <code>default</code>.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Response Schema Drift</h3>
+            <p>JSON bodies are validated against the schema subset OpenAPI uses most, including local <code>$ref</code> values.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Two Traffic Formats</h3>
+            <p>Playwright recording of XHR, fetch, and document responses, or HAR 1.2 files exported from devtools.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Careful Matching</h3>
+            <p>Path templates match segment by segment; exact templates win and fewer parameters beat more.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Quiet Reports</h3>
+            <p>Repeated violations are de-duplicated by rule, method, path, status, and message.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="section section-muted">
+      <div class="container">
+        <div class="section-header">
+          <h2>How It Works</h2>
+          <p>No request tests to hand-write: drive the pages you care about and check what came back.</p>
+        </div>
+        <div class="pipe">
+          <article class="pipe-step">
+            <span class="pipe-num">Step 1</span>
+            <h3>Record or import</h3>
+            <p>Chromium visits the URLs you list and stores JSON response bodies; HAR files work too.</p>
+          </article>
+          <article class="pipe-step">
+            <span class="pipe-num">Step 2</span>
+            <h3>Match</h3>
+            <p>Each method and path is matched to an OpenAPI path template.</p>
+          </article>
+          <article class="pipe-step">
+            <span class="pipe-num">Step 3</span>
+            <h3>Validate</h3>
+            <p>Status codes and JSON response schemas are checked against the spec.</p>
+          </article>
+          <article class="pipe-step">
+            <span class="pipe-num">Step 4</span>
+            <h3>Report</h3>
+            <p>Text, Markdown, and JSON output, with exit code 1 when violations exist.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="usage" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Quick Start</h2>
+          <p>Record traffic from the pages you care about, then check it against the spec.</p>
+        </div>
+        <div class="code-card">
+          <div class="code-head">
+            <span>Shell</span>
+            <span>CLI</span>
+          </div>
+          <pre><code>npm install
+npx playwright install chromium
+npm run build
+node dist/cli.js record https://app.example.com/checkout --out traffic.json
+node dist/cli.js check --spec openapi.yaml --traffic traffic.json --ignore '^/health$' --report contractcheck-report.md</code></pre>
+        </div>
+        <div class="code-card">
+          <div class="code-head">
+            <span>TypeScript</span>
+            <span>API</span>
+          </div>
+          <pre><code>import { parseOpenApi, loadTraffic, checkTraffic } from 'contractcheck';
+
+const spec = parseOpenApi(specText, 'openapi.yaml');
+const entries = await loadTraffic('traffic.json');
+const result = checkTraffic(spec, entries, { ignore: ['^/health$'] });
+console.log(result.violations);</code></pre>
+        </div>
+        <p>
+          OpenAPI 3.x only, responses only, JSON only. The schema subset and recording limits are
+          documented in the <a href="https://github.com/logismikolabs/contractcheck#readme">README</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>
+        <strong>contractcheck</strong> by <a href="https://logismikolabs.github.io/">Logismiko Labs</a> · MIT License
+      </div>
+      <div>
+        <a href="./llms.txt">llms.txt</a> ·
+        <a href="https://github.com/logismikolabs/contractcheck">GitHub</a> ·
+        <a href="https://github.com/logismikolabs/contractcheck/releases">Releases</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function copyInstall() {
+      const text = document.getElementById('install-cmd').textContent;
+      navigator.clipboard?.writeText(text);
+      const btn = document.querySelector('.copy-btn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
+    }
+  </script>
+</body>
+</html>

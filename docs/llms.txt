@@ -16,3 +16,8 @@ npx playwright install chromium
 
 npx contractcheck record https://app.example.com/ --out traffic.json
 npx contractcheck check --spec openapi.yaml --traffic traffic.json --report contractcheck-report.md
+
+## Rules
+
+undocumented-endpoint, undocumented-status, response-schema. Violations are de-duplicated by rule, method, path, status and message.
+

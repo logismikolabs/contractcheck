@@ -14,6 +14,7 @@
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-0D9488" alt="License: MIT" /></a>
   <a href="https://github.com/logismikolabs"><img src="https://img.shields.io/badge/by-Logismiko_Labs-0B1220?logo=github&logoColor=2DD4BF" alt="by Logismiko Labs" /></a>
   <a href="https://github.com/logismikolabs/contractcheck/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/logismikolabs/contractcheck/ci.yml?branch=main" alt="CI" /></a>
+  <a href="https://www.npmjs.com/package/@logismikolabs/contractcheck"><img src="https://img.shields.io/npm/v/@logismikolabs/contractcheck?label=npm" alt="npm version" /></a>
   <a href="https://github.com/logismikolabs/contractcheck/releases"><img src="https://img.shields.io/github/v/release/logismikolabs/contractcheck" alt="Latest release" /></a>
 </p>
 
@@ -107,7 +108,7 @@ The command exits `1` when violations exist, `0` when the traffic matches, and `
 
 ## Schema subset
 
-`validateSchema` supports `type` (including arrays of types), `nullable`, `enum`, `required`, `properties`, `additionalProperties: false`, `items`, `minLength`/`maxLength`, `minimum`/`maximum`, `minItems`/`maxItems`, `allOf`, `anyOf`, `oneOf`, and local `$ref` values (`#/components/...`, including the `~0` and `~1` escapes).
+`validateSchema` supports `type` (including arrays of types), `nullable`, `enum`, `required`, `properties`, `additionalProperties` (false or a schema), `pattern`, `minLength`/`maxLength`, `minimum`/`maximum` with numeric or boolean `exclusiveMinimum`/`exclusiveMaximum`, `multipleOf`, `minItems`/`maxItems`, `minProperties`/`maxProperties`, `allOf`, `anyOf`, `oneOf`, and local `$ref` values (`#/components/...`, including the `~0` and `~1` escapes).
 
 ## Library
 
@@ -127,7 +128,7 @@ Exports: `parseOpenApi`, `matchOperation`, `pathMatches`, `normalizePath`, `urlP
 - **OpenAPI 3.x only.** Swagger 2.0 documents are rejected with a clear message instead of being partially parsed.
 - **Responses only.** Request bodies are recorded but not validated.
 - **JSON responses only.** Bodies are validated when the content type includes `json` (or the body starts with `{` or `[`). XML, forms, and binary responses are checked for endpoint and status only.
-- **The schema subset above is what runs.** `format`, `pattern`, `multipleOf`, discriminators, `not`, and `if`/`then`/`else` are not evaluated. Unknown keywords are ignored rather than guessed at.
+- **The schema subset above is what runs.** `format`, discriminators, `not`, and `if`/`then`/`else` are not evaluated. Unknown keywords are ignored rather than guessed at.
 - **`additionalProperties: false` is enforced** when present in a schema, which can surface extra fields real servers add; remove it from the spec if the API intentionally returns them.
 - **`record` captures XHR, fetch, and document responses** whose content type includes `json`; it does not record WebSocket frames, server-sent events, or request timing. Authenticated flows that need clicks are limited to what the given URLs render.
 - **No test of whether a spec is good.** It checks traffic against the spec you give it, not the spec against your intent.

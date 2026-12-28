@@ -41,11 +41,16 @@ function valueType(value: unknown): string {
   return typeof value;
 }
 
+function hasOwn(target: Record<string, unknown>, key: string): boolean {
+  return Object.prototype.hasOwnProperty.call(target, key);
+}
+
 /**
  * Validate a value against the JSON Schema subset OpenAPI 3.x uses most:
  * type (including type arrays), nullable, enum, required, properties,
- * additionalProperties: false, items, min/max length, minimum/maximum,
- * minItems/maxItems, allOf, anyOf, oneOf, and local $ref values.
+ * additionalProperties (false or a schema), pattern, min/max length,
+ * minimum/maximum with exclusive bounds, multipleOf, min/max items,
+ * min/max properties, allOf, anyOf, oneOf, and local $ref values.
  */
 export function validateSchema(
   doc: OpenApiDocument,
@@ -86,6 +91,15 @@ export function validateSchema(
     if (typeof schema.maxLength === 'number' && length > schema.maxLength) {
       errors.push({ path, message: `string is longer than maxLength ${schema.maxLength}` });
     }
+    if (typeof schema.pattern === 'string') {
+      try {
+        if (!new RegExp(schema.pattern).test(value)) {
+          errors.push({ path, message: `string does not match pattern ${schema.pattern}` });
+        }
+      } catch {
+        // An invalid pattern in the spec is ignored rather than reported against every value.
+      }
+    }
   }
 
   if (typeof value === 'number') {
@@ -94,6 +108,31 @@ export function validateSchema(
     }
     if (typeof schema.maximum === 'number' && value > schema.maximum) {
       errors.push({ path, message: `number is above maximum ${schema.maximum}` });
+    }
+    if (typeof schema.exclusiveMinimum === 'number' && value <= schema.exclusiveMinimum) {
+      errors.push({ path, message: `number is not greater than exclusiveMinimum ${schema.exclusiveMinimum}` });
+    } else if (
+      schema.exclusiveMinimum === true &&
+      typeof schema.minimum === 'number' &&
+      value <= schema.minimum
+    ) {
+      errors.push({ path, message: `number is not greater than minimum ${schema.minimum}` });
+    }
+    if (typeof schema.exclusiveMaximum === 'number' && value >= schema.exclusiveMaximum) {
+      errors.push({ path, message: `number is not less than exclusiveMaximum ${schema.exclusiveMaximum}` });
+    } else if (
+      schema.exclusiveMaximum === true &&
+      typeof schema.maximum === 'number' &&
+      value >= schema.maximum
+    ) {
+      errors.push({ path, message: `number is not less than maximum ${schema.maximum}` });
+    }
+    if (typeof schema.multipleOf === 'number' && schema.multipleOf > 0) {
+      const remainder = Math.abs(value % schema.multipleOf);
+      const isMultiple = remainder < 1e-9 || Math.abs(remainder - schema.multipleOf) < 1e-9;
+      if (!isMultiple) {
+        errors.push({ path, message: `number is not a multiple of ${schema.multipleOf}` });
+      }
     }
   }
 
@@ -112,26 +151,34 @@ export function validateSchema(
   }
 
   if (isObject(value)) {
+    const keys = Object.keys(value);
+    if (typeof schema.minProperties === 'number' && keys.length < schema.minProperties) {
+      errors.push({ path, message: `object has fewer than minProperties ${schema.minProperties} properties` });
+    }
+    if (typeof schema.maxProperties === 'number' && keys.length > schema.maxProperties) {
+      errors.push({ path, message: `object has more than maxProperties ${schema.maxProperties} properties` });
+    }
     if (Array.isArray(schema.required)) {
       for (const field of schema.required) {
-        if (typeof field === 'string' && !(field in value)) {
+        if (typeof field === 'string' && !hasOwn(value, field)) {
           errors.push({ path: `${path}.${field}`, message: `missing required property "${field}"` });
         }
       }
     }
-    if (isObject(schema.properties)) {
-      const properties = schema.properties;
+    const properties = isObject(schema.properties) ? schema.properties : undefined;
+    if (properties) {
       for (const [key, propertySchema] of Object.entries(properties)) {
-        if (key in value) {
+        if (hasOwn(value, key)) {
           errors.push(...validateSchema(doc, propertySchema, value[key], `${path}.${key}`, depth + 1));
         }
       }
+    }
+    for (const key of keys) {
+      if (properties && hasOwn(properties, key)) continue;
       if (schema.additionalProperties === false) {
-        for (const key of Object.keys(value)) {
-          if (!(key in properties)) {
-            errors.push({ path: `${path}.${key}`, message: `property "${key}" is not declared in the schema` });
-          }
-        }
+        errors.push({ path: `${path}.${key}`, message: `property "${key}" is not declared in the schema` });
+      } else if (isObject(schema.additionalProperties)) {
+        errors.push(...validateSchema(doc, schema.additionalProperties, value[key], `${path}.${key}`, depth + 1));
       }
     }
   }

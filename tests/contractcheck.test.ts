@@ -107,6 +107,25 @@ describe('schema validation', () => {
       'oneOf',
     );
   });
+
+  it('validates patterns, numeric bounds, multipleOf and object limits', () => {
+    expect(validateSchema(doc, { type: 'string', pattern: '^[a-z]+$' }, 'abc')).toEqual([]);
+    expect(validateSchema(doc, { type: 'string', pattern: '^[a-z]+$' }, 'ABC')[0]?.message).toContain('pattern');
+    expect(validateSchema(doc, { type: 'number', multipleOf: 0.1 }, 0.3)).toEqual([]);
+    expect(validateSchema(doc, { type: 'number', multipleOf: 5 }, 7)[0]?.message).toContain('multiple');
+    expect(validateSchema(doc, { type: 'number', exclusiveMinimum: 0 }, 0)[0]?.message).toContain('exclusiveMinimum');
+    expect(validateSchema(doc, { type: 'number', minimum: 1, exclusiveMinimum: true }, 1)[0]?.message).toContain(
+      'greater than minimum',
+    );
+    expect(validateSchema(doc, { type: 'number', exclusiveMaximum: 10 }, 10)[0]?.message).toContain('exclusiveMaximum');
+    const limited = { type: 'object', minProperties: 1, maxProperties: 2 };
+    expect(validateSchema(doc, limited, {})[0]?.message).toContain('minProperties');
+    expect(validateSchema(doc, limited, { a: 1, b: 2, c: 3 })[0]?.message).toContain('maxProperties');
+    const extraSchema = { type: 'object', properties: { name: { type: 'string' } }, additionalProperties: { type: 'number' } };
+    expect(validateSchema(doc, extraSchema, { name: 'a', count: 2 })).toEqual([]);
+    expect(validateSchema(doc, extraSchema, { name: 'a', count: 'two' })[0]?.path).toBe('$.count');
+    expect(validateSchema(doc, { type: 'object', required: ['toString'] }, {})[0]?.message).toContain('toString');
+  });
 });
 
 describe('traffic parsing', () => {

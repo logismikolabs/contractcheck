@@ -138,6 +138,7 @@ Exports: `parseOpenApi`, `matchOperation`, `pathMatches`, `normalizePath`, `urlP
 - [Documentation site](https://logismikolabs.github.io/contractcheck/): features, workflow, and quick start.
 - Writing: [The technical spec](https://logismikolabs.com/writing/technical-spec.html) and [The architecture review checklist](https://logismikolabs.com/writing/architecture-review-checklist.html).
 - [Logismiko Labs](https://github.com/logismikolabs): the other open-source tools and standards from this studio.
+- Need help fixing what these checks find? See [Logismiko Labs services](https://logismikolabs.com/#services).
 
 ## Development
 
